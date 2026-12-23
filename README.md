@@ -55,7 +55,7 @@ The `/login` page uses Supabase Auth email/password sign-in. Set `NEXT_PUBLIC_SU
 
 ### API
 
-- `GET /api/health`
+- `GET /api/health` and `GET /health` (both return the same health JSON)
 - `POST /api/estimate` with a workload JSON object (see `/api-docs`)
 - `GET, POST /api/scenarios`
 - `GET, PUT, DELETE /api/scenarios/[id]`
