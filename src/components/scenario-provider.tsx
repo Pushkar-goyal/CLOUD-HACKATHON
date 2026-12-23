@@ -1,0 +1,4 @@
+'use client';import{createContext,useContext,useState}from'react';import{trafficTemplates}from'@/lib/config';import{estimate}from'@/lib/engine';import type{Workload}from'@/lib/types';
+export const initialWorkload:Workload={applicationName:'Campus ERP Modernisation',applicationType:'College ERP',users:800,description:'Student and faculty services with weekday peaks.',traffic:[...trafficTemplates['College ERP']],storageGb:500,transferGb:1200,osControl:false,campusOnly:false,sensitive:false,iaasSize:'small'};
+const Ctx=createContext<{workload:Workload;setWorkload:(w:Workload)=>void;result:ReturnType<typeof estimate>}|null>(null);export function Provider({children}:{children:React.ReactNode}){const[workload,setWorkload]=useState(initialWorkload);return <Ctx.Provider value={{workload,setWorkload,result:estimate(workload)}}>{children}</Ctx.Provider>}export function useScenario(){const v=useContext(Ctx);if(!v)throw Error('Provider missing');return v;}
+
