@@ -1,0 +1,8 @@
+import type { Workload } from './types';
+export function recommend(w:Workload) {
+  const serviceModel = w.osControl ? 'IaaS' : (w.applicationType.toLowerCase().includes('standard') || w.applicationType.toLowerCase().includes('ready')) && !w.sensitive ? 'SaaS' : 'PaaS';
+  const deploymentModel = w.community ? 'Community Cloud' : w.campusOnly ? 'Private Cloud' : w.sensitive ? 'Hybrid Cloud' : 'Public Cloud';
+  const reasons=[w.osControl?'OS-level control is required.':serviceModel==='SaaS'?'A standard ready-to-use application needs little infrastructure management.':'Managed application deployment and automatic scaling suit this workload.',w.campusOnly?'Data must remain on campus.':w.sensitive?'Sensitive data is kept in a controlled environment.':'No campus-only data restriction was specified.'];
+  return {serviceModel,deploymentModel,reasons,triggers:[...(w.osControl?['OS-level control']:[]),...(w.campusOnly?['Campus data residency']:[]),...(w.sensitive?['Sensitive workload']:[]),...(w.community?['Shared community requirements']:[])],advantages:serviceModel==='IaaS'?['Full operating-system control','Flexible infrastructure configuration']:serviceModel==='SaaS'?['Minimal administration','Predictable per-user pricing']:['Managed runtime','Automatic scaling with lower infrastructure overhead'],limitations:serviceModel==='IaaS'?['More operational work','Capacity planning is your responsibility']:serviceModel==='SaaS'?['Limited customisation','Provider determines platform capabilities']:['Less OS-level control','Provider platform constraints'],alternative:serviceModel==='PaaS'?'IaaS when OS access is needed':'PaaS for managed scaling'};
+}
+
