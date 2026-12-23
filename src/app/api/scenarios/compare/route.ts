@@ -1,0 +1,3 @@
+import { NextResponse } from 'next/server';import{getSupabase}from'@/lib/supabase';
+export async function GET(req:Request){const u=new URL(req.url),a=u.searchParams.get('a'),b=u.searchParams.get('b');if(!a||!b||a===b)return NextResponse.json({error:'Provide two distinct scenario IDs as a and b.'},{status:400});const db=getSupabase();if(!db)return NextResponse.json({error:'Supabase is not configured.'},{status:503});const {data,error}=await db.from('scenarios').select('*').in('id',[a,b]);if(error)return NextResponse.json({error:error.message},{status:500});if(data.length!==2)return NextResponse.json({error:'Both scenarios must exist.'},{status:404});return NextResponse.json({scenarios:data});}
+
