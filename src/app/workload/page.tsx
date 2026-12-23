@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ArrowRight, Check, RotateCcw, Save } from 'lucide-react';
-import { trafficTemplates } from '@/lib/config';
+import { config, trafficTemplates } from '@/lib/config';
 import { useScenario } from '@/components/scenario-provider';
 import { estimate } from '@/lib/engine';
 
@@ -61,7 +61,8 @@ export default function Workload() {
         <div className="grid md:grid-cols-2 gap-4">
           <label><span className="label">Storage required (GB)</span><input className="input" min="0" type="number" value={workload.storageGb} onChange={e => field('storageGb', +e.target.value)} /></label>
           <label><span className="label">Monthly data transfer out (GB)</span><input className="input" min="0" type="number" value={workload.transferGb} onChange={e => field('transferGb', +e.target.value)} /></label>
-          {([['osControl', 'OS-level control required'], ['campusOnly', 'Data must remain on campus'], ['sensitive', 'Application handles sensitive data']] as const).map(([key, label]) => <label key={key} className="flex items-center justify-between rounded-xl bg-slate-50 p-4"><span className="text-sm font-semibold">{label}</span><input type="checkbox" checked={workload[key]} onChange={e => field(key, e.target.checked)} className="w-4 h-4 accent-blue-600" /></label>)}
+          <label><span className="label">IaaS VM size</span><select className="input" value={workload.iaasSize || 'small'} onChange={e => field('iaasSize', e.target.value as 'small' | 'medium' | 'large')}><option value="small">{config.rates.iaas.small.label} · ₹{config.rates.iaas.small.hourly}/hour</option><option value="medium">{config.rates.iaas.medium.label} · ₹{config.rates.iaas.medium.hourly}/hour</option><option value="large">{config.rates.iaas.large.label} · ₹{config.rates.iaas.large.hourly}/hour</option></select></label>
+          {([['osControl', 'OS-level control required'], ['campusOnly', 'Data must remain on campus'], ['sensitive', 'Application handles sensitive data'], ['community', 'Shared community cloud requirement']] as const).map(([key, label]) => <label key={key} className="flex items-center justify-between rounded-xl bg-slate-50 p-4"><span className="text-sm font-semibold">{label}</span><input type="checkbox" checked={workload[key] || false} onChange={e => field(key, e.target.checked)} className="w-4 h-4 accent-blue-600" /></label>)}
         </div>
       </section>
       <div className="flex flex-wrap gap-3 items-center">
