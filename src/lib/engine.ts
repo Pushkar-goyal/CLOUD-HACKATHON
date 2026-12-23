@@ -1,0 +1,3 @@
+import { calculateCosts } from './cost-calculator'; import { recommend } from './recommendation'; import type { Workload } from './types';
+export function estimate(w:Workload) { const recommendation=recommend(w), result=calculateCosts(w); return {recommendation,costs:result.costs,scaling:result.scaling,savings:{cheapest:result.cheapest,mostExpensive:result.mostExpensive,difference:result.difference,percentage:result.savingsPercent},mixed:result.mixed,summary:`${result.cheapest} is the lowest monthly estimate at ₹${result.costs[result.cheapest as keyof typeof result.costs].total.toLocaleString('en-IN')}. Peak demand is ${result.peak} requests per second.`}; }
+
